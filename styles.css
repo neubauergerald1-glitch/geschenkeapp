@@ -107,6 +107,24 @@ section.card.is-over::before,section.card.is-over::after{background:var(--over)}
 .st-verschenkt{border-left-color:var(--muted)!important}
 .st-verworfen{border-left-color:var(--line)!important}
 
+.recip{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.recip-table{width:100%;border-collapse:collapse;font-size:14px}
+.recip-table th,.recip-table td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.recip-table thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.recip-table tbody th{font-weight:600;white-space:nowrap}
+.recip-table tfoot th,.recip-table tfoot td{border-bottom:0;border-top:2px solid var(--line);font-weight:600}
+.recip-table .r{text-align:right;white-space:nowrap}
+.gift-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.gift-list li{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.muted{color:var(--muted);font-weight:400}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;display:inline-block;transform:translateY(-1px)}
+.dot-idee{background:var(--gold)}
+.dot-bestellt{background:var(--blue)}
+.dot-gekauft{background:var(--accent)}
+.dot-verpackt{background:var(--berry)}
+.dot-verschenkt{background:var(--muted)}
+.dot-verworfen{background:var(--line)}
+
 .link{font-size:13px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
 .empty{color:var(--muted);font-size:14px;padding:4px 2px}
 .state{padding:28px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
@@ -131,6 +149,13 @@ section.card.is-over::before,section.card.is-over::after{background:var(--over)}
   .row .confirm.c-del{grid-column:1/-1;justify-self:start}
   .toolbar .field{width:calc(50% - 5px)}
   .seg{width:100%}
+  .recip-table,.recip-table thead,.recip-table tbody,.recip-table tfoot{display:block}
+  .recip-table tr{display:grid;grid-template-columns:minmax(0,1fr) 64px 110px;border-bottom:1px solid var(--line)}
+  .recip-table tfoot tr{border-bottom:0;border-top:2px solid var(--line)}
+  .recip-table th,.recip-table td,.recip-table tfoot th,.recip-table tfoot td{border:0}
+  .recip-table tr>:nth-child(4){grid-column:1/-1;padding-top:0}
+  .recip-table thead tr>:nth-child(4),.recip-table tfoot tr>:nth-child(4){display:none}
+  .recip-table tbody th{white-space:normal}
   .seg button{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

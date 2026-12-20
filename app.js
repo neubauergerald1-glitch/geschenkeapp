@@ -125,6 +125,39 @@
     return parts.length ? `<div class="chips">${parts.join('')}</div>` : '';
   }
 
+  // Übersicht pro Empfänger: Anzahl, Wert und welche Geschenke (ohne verworfene)
+  function recipientTable(gs) {
+    const groups = new Map();
+    gs.filter((g) => statusOf(g) !== 'verworfen').forEach((g) => {
+      const k = (g.person || '').trim();
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(g);
+    });
+    if (!groups.size) return '';
+    const rows = [...groups.entries()].map(([name, list]) => ({
+      name, list, wert: list.reduce((s, g) => s + (+g.kosten || 0), 0),
+    })).sort((a, b) => b.wert - a.wert || a.name.localeCompare(b.name, 'de'));
+    const totalN = rows.reduce((s, r) => s + r.list.length, 0);
+    const totalW = rows.reduce((s, r) => s + r.wert, 0);
+    const item = (g) => {
+      const s = statusOf(g);
+      return `<li><span class="dot dot-${s}" title="${STATUS_LABEL[s]}"></span>${esc(g.idee || '(ohne Bezeichnung)')}${+g.kosten ? ` <span class="muted num">${eur.format(+g.kosten)}</span>` : ''}</li>`;
+    };
+    return `<div class="recip">
+      <div class="label">Übersicht pro Empfänger</div>
+      <table class="recip-table">
+        <thead><tr><th scope="col">Empfänger</th><th scope="col" class="r">Anzahl</th><th scope="col" class="r">Wert</th><th scope="col">Geschenke</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr>
+          <th scope="row">${r.name ? esc(r.name) : '<span class="muted">Ohne Person</span>'}</th>
+          <td class="r num">${r.list.length}</td>
+          <td class="r num"><b>${eur.format(r.wert)}</b></td>
+          <td><ul class="gift-list">${r.list.map(item).join('')}</ul></td>
+        </tr>`).join('')}</tbody>
+        <tfoot><tr><th scope="row">Summe</th><td class="r num">${totalN}</td><td class="r num"><b>${eur.format(totalW)}</b></td><td></td></tr></tfoot>
+      </table>
+    </div>`;
+  }
+
   function renderTotals() {
     let budget = 0, geplant = 0, gekauft = 0;
     for (const a of state.anlaesse) { const s = stats(giftsOf(a.id), a.budget); budget += s.budget; geplant += s.geplant; gekauft += s.gekauft; }
@@ -210,6 +243,7 @@
       ${s.budget ? barHtml(s) : ''}
       ${sumHtml(s, true)}
       ${statusChips(all)}
+      ${recipientTable(all)}
       <div class="rows">
         ${shown.length ? `<div class="row-head label"><span>Für wen</span><span>Geschenk</span><span>Kosten</span><span>Status</span><span>Notiz</span><span></span></div>` : ''}
         ${shown.map((g) => rowHtml(g, 'anlass')).join('')}
